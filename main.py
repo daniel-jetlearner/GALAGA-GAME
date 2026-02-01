@@ -117,19 +117,35 @@ def game_over():
 def game_over_screen():
     screen.clear()
     screen.fill("red")
-    screen.draw.text("GAME OVER", (WIDTH / 2,HEIGHT / 2),fontsize=60, color="black")
-
-
-
-        
-
-  
-
+    screen.draw.text("GAME OVER", (WIDTH / 2,HEIGHT / 2),fontsize=60, color="black") 
+    screen.draw.text(f"TOTAL SCORE: {score}",(WIDTH / 2,HEIGHT / 2+60),fontsize = 40, color="black")
+    screen.draw.text(f"press SPACE to play again",(WIDTH / 2,HEIGHT / 2+120),fontsize = 40, color="black")
+    
+    if keyboard.SPACE:
+        restart_game() 
 
 
 
 
+def restart_game():
+    global score,lives,bullets,bugs
 
+
+
+    score = 0
+    lives = 3
+    bullets = []
+    bugs = []
+    for i in range(8):
+        bug = Actor("bug")
+        bug.x = random.randint(0, WIDTH-80)
+        bug.y = random.randint(-100,0)
+        bugs.append(bug)
+
+
+
+
+    
 
 pgzrun.go()
 
