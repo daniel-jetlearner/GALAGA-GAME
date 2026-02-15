@@ -81,12 +81,14 @@ def update():
 
 
     
-            for pika in pikas:
+    for pika in pikas:
                 pika.y += 5
                 if pika.y > HEIGHT:
                     pika.x = random.randint(0,WIDTH - 80)
                     pika.y = random.randint(-100,0)
 
+                
+               
         
                 for ball in pokeball:
                     if pika.colliderect(ball):
@@ -102,27 +104,46 @@ def update():
                         game_over()
 
             #continously create new enemies
-            if len(pikas) < 8:
-                pika = Actor("pika")
-                pika.x = random.randint(0,WIDTH - 80) 
-                pika.y = random.randint(-100,0)
-                pikas.append(pika)
-
-    def game_over():
-            global is_game_over
-            is_game_over = True
-
-    def game_over_screen():
-            screen.clear()
-            screen.blit("skull", (0,0))
-            screen.draw.text("GAME OVER", (WIDTH / 2,HEIGHT / 2),fontsize=60)
-
-
+    if len(pikas) < 8:
+        pika = Actor("pika")
+        pika.x = random.randint(0,WIDTH - 80) 
+        pika.y = random.randint(-100,0)
+        pikas.append(pika)
 
                 
+def game_over():
+    global is_game_over
+    is_game_over = True
+           
 
-        
+def game_over_screen():
+    screen.clear()
+    screen.blit("skull", (0,0))
+    screen.draw.text("GAME OVER", (WIDTH / 2,HEIGHT / 2),fontsize=60)
+    screen.draw.text(f"TOTAL SCORE: {score}",(WIDTH / 2,HEIGHT / 2+60),fontsize = 40, color="white")
+    screen.draw.text(f"press SPACE to play again",(WIDTH / 2,HEIGHT / 2+120),fontsize = 40, color="white")
+           
+    
+    if keyboard.SPACE:
+        restart_game() 
 
+
+
+
+def restart_game():
+    global score,lives,bullets,pikas
+
+
+
+    score = 0
+    lives = 3
+    bullets = []
+    pikas = []
+    for i in range(8):
+        pika = Actor("pika")
+        pika.x = random.randint(0, WIDTH-80)
+        pika.y = random.randint(-100,0)
+        pikas.append(pika)
 
 
 
